@@ -30,3 +30,9 @@ def test_category(category1, category2, product):
     )  # в конце последний строки есть перенос, результат кол-во продуктов +1
     assert category2.category_count == 2
     assert category2.product_count == 5
+
+    # test __str__
+def test_category_str(category1, category2):
+    assert str(category1) == "Смартфоны, количество продуктов: 27 шт."
+    assert str(category2) == "Телевизоры, количество продуктов: 7 шт."
+
