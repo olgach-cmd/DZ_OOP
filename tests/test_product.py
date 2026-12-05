@@ -25,3 +25,8 @@ def test_product_setter(capsys, product):
     assert product.price == 800
     product.price = 500
     assert product.price == 500
+
+
+def test_product_add(product, product1, product2):
+    assert product + product1 == 2580000.0
+    assert product + product2 == 1334000.0

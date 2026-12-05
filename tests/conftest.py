@@ -10,6 +10,16 @@ def product():
 
 
 @pytest.fixture
+def product1():
+    return Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
+
+
+@pytest.fixture
+def product2():
+    return Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
+
+
+@pytest.fixture
 def product_dict():
     return Product.new_product(
         {"name": "Iphone 15", "description": "512GB, Gray space", "price": 210000.0, "quantity": 8}

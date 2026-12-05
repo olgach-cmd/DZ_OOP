@@ -14,6 +14,12 @@ class Category:
         Category.category_count += 1
         Category.product_count += len(products)
 
+    def __str__(self):
+        quantity_products = 0
+        for product in self.__products:
+            quantity_products += product.quantity
+        return f"{self.name}, количество продуктов: {quantity_products} шт."
+
     def add_product(self, product):
         """Добавляет новый продукт в список"""
         self.__products.append(product)
@@ -24,5 +30,5 @@ class Category:
         """Возвращает список продуктов"""
         list_products = ""
         for product in self.__products:
-            list_products += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
+            list_products += f"{str(product)}\n"
         return list_products
