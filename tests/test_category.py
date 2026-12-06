@@ -1,3 +1,6 @@
+import pytest
+
+
 def test_category(category1, category2, product):
     # category1
     assert category1.name == "Смартфоны"
@@ -36,3 +39,8 @@ def test_category(category1, category2, product):
 def test_category_str(category1, category2):
     assert str(category1) == "Смартфоны, количество продуктов: 27 шт."
     assert str(category2) == "Телевизоры, количество продуктов: 7 шт."
+
+
+def test_category_add_no_product(category1):
+    with pytest.raises(TypeError):
+        category1.add_product("Not a product")
