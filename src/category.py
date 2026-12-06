@@ -1,3 +1,8 @@
+from src.lawngrass_product import LawnGrass
+from src.product import Product
+from src.smartphone_product import Smartphone
+
+
 class Category:
     name: str
     description: str
@@ -22,8 +27,11 @@ class Category:
 
     def add_product(self, product):
         """Добавляет новый продукт в список"""
-        self.__products.append(product)
-        Category.product_count += 1
+        if isinstance(product, Product):
+            self.__products.append(product)
+            Category.product_count += 1
+        else:
+            raise TypeError
 
     @property
     def products(self):
