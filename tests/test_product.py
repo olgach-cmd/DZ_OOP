@@ -1,3 +1,5 @@
+import pytest
+
 def test_product_init(product):
     assert product.name == "Samsung Galaxy S23 Ultra"
     assert product.description == "256GB, Серый цвет, 200MP камера"
@@ -30,3 +32,33 @@ def test_product_setter(capsys, product):
 def test_product_add(product, product1, product2):
     assert product + product1 == 2580000.0
     assert product + product2 == 1334000.0
+
+
+def test_smartphone_init(smartphone1):
+    assert smartphone1.name == "Samsung Galaxy S23 Ultra"
+    assert smartphone1.description == "256GB, Серый цвет, 200MP камера"
+    assert smartphone1.price == 180000.0
+    assert smartphone1.quantity == 5
+    assert smartphone1.efficiency == 95.5
+    assert smartphone1.model == "S23 Ultra"
+    assert smartphone1.memory == 256
+    assert smartphone1.color == "Серый"
+
+
+def test_lawngrass_init(lawngrass):
+    assert lawngrass.name == "Газонная трава"
+    assert lawngrass.description == "Элитная трава для газона"
+    assert lawngrass.price == 500.0
+    assert lawngrass.quantity == 20
+    assert lawngrass.country == "Россия"
+    assert lawngrass.germination_period == "7 дней"
+    assert lawngrass.color == "Зеленый"
+
+
+def test_heirs_product_add_ok(smartphone1, smartphone2):
+    assert smartphone1 + smartphone2 == 2580000.0
+
+def test_heirs_product_add_err(smartphone1, lawngrass):
+    with pytest.raises(TypeError) as exc_info:
+        invalid_sum = smartphone1 + lawngrass
+
