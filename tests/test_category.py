@@ -42,5 +42,5 @@ def test_category_str(category1, category2):
 
 
 def test_category_add_no_product(category1):
-    with pytest.raises(TypeError) as exc_info:
+    with pytest.raises(TypeError):
         category1.add_product("Not a product")

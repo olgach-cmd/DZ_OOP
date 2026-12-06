@@ -1,5 +1,6 @@
 import pytest
 
+
 def test_product_init(product):
     assert product.name == "Samsung Galaxy S23 Ultra"
     assert product.description == "256GB, Серый цвет, 200MP камера"
@@ -58,7 +59,7 @@ def test_lawngrass_init(lawngrass):
 def test_heirs_product_add_ok(smartphone1, smartphone2):
     assert smartphone1 + smartphone2 == 2580000.0
 
-def test_heirs_product_add_err(smartphone1, lawngrass):
-    with pytest.raises(TypeError) as exc_info:
-        invalid_sum = smartphone1 + lawngrass
 
+def test_heirs_product_add_err(smartphone1, lawngrass):
+    with pytest.raises(TypeError):
+        smartphone1 + lawngrass
