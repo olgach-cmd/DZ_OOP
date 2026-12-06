@@ -1,6 +1,4 @@
-from src.lawngrass_product import LawnGrass
 from src.product import Product
-from src.smartphone_product import Smartphone
 
 
 class Category:
